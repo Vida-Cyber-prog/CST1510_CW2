@@ -1,0 +1,6 @@
+*.db
+.env
+*env
+.steamlit/secrets.toml
+__pyache__/
+users.txt
