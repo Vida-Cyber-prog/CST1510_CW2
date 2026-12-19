@@ -14,7 +14,7 @@ MUST_HAVE = ["language"]                    # drop any row that is empty in thes
 
 RAW_FILE = Path(__file__).parent / "DATA" / "raw.csv"
 
-# ---- The functions ----------------------------------------------------------
+# ---- The class ----------------------------------------------------------
 class DataFetcher:
     """Get data from an API, turns it into a table, cleans and saves it as a CSV"""
     def __init__(self, url, params=None, keep=None, must_have=None, rename=None, records_key=None):
