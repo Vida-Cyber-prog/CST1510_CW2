@@ -20,12 +20,12 @@ class DataFetcher:
     def __init__(self, url, params=None, keep=None, must_have=None, rename=None, records_key=None):
         self.url =url
         self.params = params or {}
-        self.keep = keep
-        self.must_have= must_have or []
-        self.rename = rename or {}
-        self.records_key = records_key 
-        self.data= None
-        self.table= None
+        self.keep = keep                   # the columns we want to keep
+        self.must_have= must_have or []    # rows empty in these columns are dropped
+        self.rename = rename or {}         # ugly columns name -> short column name
+        self.records_key = records_key     # the key that holds the list(None if the reply is already a list)
+        self.data= None                    # the JSON reply from the API
+        self.table= None                   # the pandas table
 
     def get_data(self):
         """Ask the API for data. Returns the JSON reply, or None if something went wrong."""
