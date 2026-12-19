@@ -24,7 +24,21 @@ def is_valid_hash(password, hashed):
     """True if the password matches the stored hash."""
     return bcrypt.checkpw(password.encode("utf-8"), hashed.encode("utf-8"))
 
-
+class User:
+    """One user from the database"""
+    def __init__(self, user_id, username, password_hash, role="user"):
+        self.id=user_id
+        self.username= username
+        self.password_hash = password_hash
+        self.role = role
+    def check_password(self, password):
+        """True id this password matches the stored hash"""
+        return is_valid_hash(password, self.password_hash)
+    def is_admin(self):
+        return self.role =="admin"
+    def __str__(self):
+        return f"{self.username} ({self.role})"
+    
 # ---- SQL: create, read, update, delete -------------------------------------
 
 def add_user(conn, username, password_hash, role="user"):
@@ -83,8 +97,8 @@ def register_user(conn, username, password):
 
 def login_user(conn, username, password):
     """Check a username and password. Returns (True or False, a message)."""
-    user = get_user(conn, username.strip())
-    if user is not None and is_valid_hash(password, user[2]):
+    row = get_user(conn, username.strip())
+    if row is not None and User(*row).check_password(password):
         return True, "Welcome back!"
     return False, "Wrong username or password."      # same message for both problems
 

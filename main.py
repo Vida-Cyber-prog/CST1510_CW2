@@ -3,7 +3,7 @@ import streamlit as st
 from app_model.db import connect_database
 from app_model.schema import create_user_table
 from app_model.session import init_session, log_in, log_out
-from app_model.users import get_user, login_user, register_user
+from app_model.users import User,get_user, login_user, register_user
 
 st.set_page_config(page_title="CST1510 Data App", layout="wide")
 init_session()
@@ -30,8 +30,8 @@ else:
         if submitted:
             ok, message = login_user(conn, username, password)
             if ok:
-                user = get_user(conn, username.strip())
-                log_in(user[1], user[3])          # the username and role stored in the database
+                user = User(*get_user(conn, username.strip()))
+                log_in(user.username, user.role)          # the username and role stored in the database
                 st.rerun()
             else:
                 st.error(message)
