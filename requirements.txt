@@ -2,5 +2,5 @@ streamlit
 bcrypt
 pandas
 requests
-groq
+openai
 pytest

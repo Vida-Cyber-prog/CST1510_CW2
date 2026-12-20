@@ -76,7 +76,7 @@ CST1510_CW2/
 ## Author
 
 **Vida Hariz** · M01106060 · [GitHub](https://github.com/Vida-Cyber-prog)
-Built for **CST1510**, Middlesex University.
+Built for **CST1510_CW2**, Middlesex University.
 
 ## Acknowledgements
 
