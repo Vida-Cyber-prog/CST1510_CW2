@@ -4,7 +4,7 @@
 
 **A Streamlit app to explore, manage and ask an AI about the public repositories of the Python organisation on GitHub.**
 
-[Demo Video](<>)
+[Demo Video](<docs/CST1510_CW2_VideoDemo.mp4>)
 
 <img src="docs/screenshot-dashboard.png" alt="Dashboard screenshot" width="800">
 
